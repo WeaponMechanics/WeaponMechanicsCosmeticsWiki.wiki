@@ -1,12 +1,59 @@
-## Contents
-* [Particle Serializer](#Particle)
+```yaml
+  Trail:
+    Distance_Between_Particles: <distance>
+    Shape: <LINE/SPIRAL/POLAR>
+    Shape_Data:
+      Radius: <distance>
+      Points: <amount>
+      Loops: <amount>
+      Function: <String>
+    Particle_Chooser: <STOP/RANDOM/LOOP>
+    Particles:
+      Particle_1: <Particle>
+      Particle_2: <Particle>
+      etc: ...
+```
+#### `Distance_Between_Particles`: \<distance\>
+This is the distance, in blocks, between each particle spawn. Usually you wan this number to be less then `1.0`.
+Using a very small number, like `0.001`, may allow you to create a "perfect line", but it may cause both server/player
+lag. 
 
+#### `Shape`: \<LINE/SPIRAL/POLAR\>
+Defines the shape of the trail. For most use cases, you would only ever want to use `LINE`. However,
+the other options are great for magic/energy type weapons.
 
+* `LINE`: 
+  * Straight line of particles, perfectly following the path of the projectile.
+  * Takes no arguments.
+* `SPIRAL`: 
+  * A circle of particles traveling around the path of the projectile. 
+  * Takes the arguments: `Radius`, `Points`, and `Loops`.
+* `POLAR`: 
+  * A custom spiral function... Good for flowers or other effects. 
+  * Takes the arguments: `Radius`, `Points`, and `Function`.
 
-## Particles
+#### `Shape_Data`:
+VIDEO WIP COMING SOON
+
+* `Radius`: How far away from the projectile to spawn the spiral particles
+* `Points`: How many points will the circle have. Bigger numbers = more detail. Recommend 16 or higher. 
+* `Loops`: How many spirals to have. 
+* `Function`: A polar equation, supports math operations. Try `"2 * cos(4 * theta)"`.
+
+#### `Particle_Chooser`: \<STOP/RANDOM/LOOP\>
+Defines how to choose particles from the following list.
+
+* `STOP`: After we reach the last particle in the list, just repeat that last particle over and over.
+* `RANDOM`: Always choose a random particle from the list.
+* `LOOP`: After we reach the last particle in the list, restart at the beginning. 
+
+#### `Particles`:
+This is a list of particles that will be spawned to visualize the trail. Check out the 
+[Particle Serializer (below)](#Particle-Serializer) to learn how to create particles. 
+
+## Particle Serializer
 Particles in Minecraft are *very extensive*, and unfortunately, *very confusing*. We've coded a system that
-automatically checks for potential mistakes that you've made. In addition, you can spawn a particle from
-config using the `/wmc test particle` command to check if your settings are correct. 
+automatically checks for potential mistakes that you've made. 
 
 I want to thank [Esophose and his Particle Guide](https://www.spigotmc.org/threads/.343001/) for compiling
 all of the information on the different kinds of particles! I could not have coded this without it. 
@@ -47,7 +94,7 @@ If this sounds confusing, I understand. I'll gladly help you out in [our Discord
 
 To re-iterate, if you only want 1 particle, just delete this line.
 
-#### `Noise:` \<x-y-z>\
+#### `Noise:` \<x-y-z\>
 Defines how randomly to spread out the particles. Should be positive numbers. For example, `Noise: 1-2-1` will spread the 
 particles out 1 block horizontally, and 2 blocks vertically. This feature should probably only be used when `Count > 1`.
 This feature cannot be used along with `Velocity`.
