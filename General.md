@@ -4,8 +4,9 @@
     Splash_Mechanics: <Mechanics>
     Bullet_Zip:
       Maximum_Distance: <distance>
-      Mechanics: <Mechanics>
-```
+      Sounds:
+        - <sound*> <volume*> <pitch*> <delay> <randomness>
+``` 
 
 #### `Muzzle_Flash`: \<true/false\>
 When set to `true`, the weapon will spawn and instantly destroy a fake torch. For player's who use
@@ -33,7 +34,6 @@ This adds an important layer of immersion to your guns... It allows players to "
 * `Maximum_Distance`: \<distance\>
   * How far away can the player hear the "zip" from. 
   * This **MUST** be a small number... Less then 8 blocks for best results. 
-* `Mechanics`: \<Mechanics\>
-  * The [Mechanics](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#mechanics) to play.
-  * You probably only want to use the `Sounds` mechanic, but you can use the rest.
+* `Sounds`: \<Mechanics\>
+  * The [Sounds](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#sounds-string-list) to play.
   * The resource pack comes with a custom sound for this: `custom:fx.whiz`
