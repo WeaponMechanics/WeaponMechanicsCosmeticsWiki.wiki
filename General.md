@@ -1,7 +1,6 @@
 ```yaml
   Cosmetics:
     Muzzle_Flash: <true/false>
-    Explosion_Effects: <true/false>
     Splash_Mechanics: <Mechanics>
     Bullet_Zip:
       Maximum_Distance: <distance>
@@ -11,12 +10,6 @@
 #### `Muzzle_Flash`: \<true/false\>
 When set to `true`, the weapon will spawn and instantly destroy a fake torch. For player's who use
 optifine, they will see a brief flash of light from the gun. *PLAYERS WITHOUT OPTIFINE CANNOT SEE THIS EFFECT!*
-
-
-#### `Explosion_Effects`: \<true/false\>
-When set to `true`, any explosion caused by this gun will have particle/sound effects added. To better
-control this feature, configure it in `server > plugins > WeaponMechanicsCosmetics > config.yml`, or check
-the [config.yml wiki](main-config). 
 
 #### `Splash_Mechanics`: \<Mechanics\>
 These [mechanics](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#mechanics) are played whenever
