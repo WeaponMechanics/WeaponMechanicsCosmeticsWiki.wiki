@@ -12,6 +12,9 @@
 When set to `true`, the weapon will spawn and instantly destroy a fake torch. For player's who use
 optifine, they will see a brief flash of light from the gun. *PLAYERS WITHOUT OPTIFINE CANNOT SEE THIS EFFECT!*
 
+Note that if the shooter looks at their feet while shooting, they will probably see this torch for 50 milliseconds.
+If this bothers you or your users, I recommend setting this to `false`. 
+
 #### `Splash_Mechanics`: \<Mechanics\>
 These [mechanics](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#mechanics) are played whenever
 a projectile from this weapon enters water. It's nice to have a quick splash sound and splash particle. 
@@ -37,3 +40,10 @@ This adds an important layer of immersion to your guns... It allows players to "
 * `Sounds`: \<Mechanics\>
   * The [Sounds](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#sounds-string-list) to play.
   * The resource pack comes with a custom sound for this: `custom:fx.whiz`
+
+```yaml
+    Bullet_Zip:
+      Maximum_Distance: 4.0
+      Sounds:
+        - custom:fx.whiz 1 1 0 0.02
+```
