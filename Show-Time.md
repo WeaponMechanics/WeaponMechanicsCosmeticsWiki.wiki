@@ -89,7 +89,7 @@ AK-47:
   Show_Time:
     Reload:
       Item_Cooldown: true
-      Action_Bar: "<gray>Reloading %bar% %time%<gray>>s"
+      Action_Bar: "<gray>Reloading %bar% %time%<gray>s"
       Action_Bar_Cancelled: "<red>Reload Cancelled"
       Exp: true
       Bar:
