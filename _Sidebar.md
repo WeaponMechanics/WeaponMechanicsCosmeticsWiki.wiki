@@ -2,7 +2,7 @@
 # Modules
 * [[General]]
 * [[Trails]]
-* [[Timers]]
+* [Timers](Show-Time)
 
 # Other
 * [Main Config](main-config)
