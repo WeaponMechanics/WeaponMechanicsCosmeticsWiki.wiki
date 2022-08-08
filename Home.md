@@ -1,6 +1,7 @@
 ## Modules
 * [[General]]
 * [[Trails]]
+* [Timers](Show-Time)
 
 ## Getting Started
 To install the plugin:
