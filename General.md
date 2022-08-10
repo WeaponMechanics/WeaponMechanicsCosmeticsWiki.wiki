@@ -104,7 +104,7 @@ it is regenerated.
 ```yaml
     Block_Damage: 
       Break_Blocks: true
-      Regenerate_After_Ticks: 200 # 10 seconds
+      Ticks_Before_Regenerate: 200 # 10 seconds
       Blacklist: true
       Default_Block_Durability: 12
       Block_List:
