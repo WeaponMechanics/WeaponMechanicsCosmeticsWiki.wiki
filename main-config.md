@@ -51,7 +51,6 @@ hits nearby them, they can be alerted through a natural sound.
 Block_Sounds:
   Type: <BREAK, STEP, PLACE, HIT, FALL>
   Default_Randomness: <decimal>    # should be very small... 0.02 for example
-  Activate_Warden: <true/false>
   Overrides:
     - <material> <sound> <volume> <pitch> <randomness>
   Material_Blacklist:
@@ -62,7 +61,6 @@ Block_Sounds:
 
 * `Type`: The default sound type for each block. I personally like `BREAK` and `PLACE`. Default is `BREAK`. 
 * `Default_Randomness`: A small number that varies the pitch of the sound. Default is `0.02`.
-* `Activate_Warden`: An experimental feature that alerts the warden to those block sounds. Default is `true`.
 
 #### `Overrides`
 This is a list of materials that should have their sound replaced with a custom sound. Sometimes, a sound
