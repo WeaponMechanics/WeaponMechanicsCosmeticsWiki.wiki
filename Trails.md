@@ -86,7 +86,7 @@ The `DUST_COLOR_TRANSITION` particle can additionally fade into a new color. It 
 change into `Fade_Color`. For more information on colors, check out the [wiki on colors](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#color-serializer).
 
 #### `Size`: \<Decimal\>
-The `DUST_COOLOR_TRANSITION`, and `REDSTONE` particles can be resized. `1.0` is the default size. A value between
+The `DUST_COLOR_TRANSITION`, and `REDSTONE` particles can be resized. `1.0` is the default size. A value between
 `0.0` and `1.0` is recommended, and it will make the particle smaller.
 
 #### `Count`: \<Integer\>
