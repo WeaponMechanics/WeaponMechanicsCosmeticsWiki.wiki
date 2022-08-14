@@ -1,3 +1,5 @@
+[![video](https://user-images.githubusercontent.com/43940682/184519185-6b1576b2-2055-4c64-a98d-c0544b56df1b.png)](https://www.youtube.com/watch?v=7ahIFxiihd0)
+
 ```yaml
   Trail:
     Distance_Between_Particles: <distance>
@@ -34,7 +36,6 @@ the other options are great for magic/energy type weapons.
   * Takes the arguments: `Radius`, `Points`, `Function`, and `Cache`.
 
 #### `Shape_Data`:
-VIDEO WIP COMING SOON
 
 * `Radius`: How far away from the projectile to spawn the spiral particles
 * `Points`: How many points will the circle have. Bigger numbers = more detail. Recommend 16 or higher. 
