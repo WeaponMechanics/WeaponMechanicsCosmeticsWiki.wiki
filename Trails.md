@@ -7,6 +7,7 @@
       Points: <amount>
       Loops: <amount>
       Function: <String>
+      Cache: <true/false>
     Particle_Chooser: <STOP/RANDOM/LOOP>
     Particles:
       Particle_1: <Particle>
@@ -30,7 +31,7 @@ the other options are great for magic/energy type weapons.
   * Takes the arguments: `Radius`, `Points`, and `Loops`.
 * `POLAR`: 
   * A custom spiral function... Good for flowers or other effects. 
-  * Takes the arguments: `Radius`, `Points`, and `Function`.
+  * Takes the arguments: `Radius`, `Points`, `Function`, and `Cache`.
 
 #### `Shape_Data`:
 VIDEO WIP COMING SOON
@@ -39,6 +40,7 @@ VIDEO WIP COMING SOON
 * `Points`: How many points will the circle have. Bigger numbers = more detail. Recommend 16 or higher. 
 * `Loops`: How many spirals to have. 
 * `Function`: A polar equation, supports math operations. Try `"2 * cos(4 * theta)"`.
+* `Cache`: Use true to calculate the values once and store them. 99% of the time, you want this to be true.
 
 #### `Particle_Chooser`: \<STOP/RANDOM/LOOP\>
 Defines how to choose particles from the following list.
