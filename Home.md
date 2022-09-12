@@ -2,6 +2,8 @@
 * [[General]]
 * [[Trails]]
 * [Timers](Show-Time)
+* [Skins](https://github.com/WeaponMechanics/MechanicsMain/wiki/Skins#weaponmechanicscosmetics-paid)
+* [[Other]]
 
 ## Getting Started
 To install the plugin:
