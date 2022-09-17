@@ -3,6 +3,7 @@
 ```yaml
   Trail:
     Distance_Between_Particles: <distance>
+    Hide_Trail_For: <distance>
     Shape: <LINE/SPIRAL/POLAR>
     Shape_Data:
       Radius: <distance>
@@ -20,6 +21,11 @@
 This is the distance, in blocks, between each particle spawn. Usually you wan this number to be less then `1.0`.
 Using a very small number, like `0.001`, may allow you to create a "perfect line", but it may cause both server/player
 lag. 
+
+#### `Hide_Trail_For`: \<distance\>
+This is the distance, in blocks, before the trail starts showing particles. This creates a small gap between the
+shooter and the trail, so it doesn't cover the player's screen. Defaults to `0.5` blocks. I recommend a value between
+`0.5` and `1.5`, but you can set this number as high as you want. 
 
 #### `Shape`: \<LINE/SPIRAL/POLAR\>
 Defines the shape of the trail. For most use cases, you would only ever want to use `LINE`. However,
