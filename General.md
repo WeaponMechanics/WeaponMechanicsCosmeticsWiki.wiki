@@ -1,6 +1,7 @@
 ```yaml
   Cosmetics:
     Muzzle_Flash: <true/false>
+    Hit_Marker: <message>
     Splash_Mechanics: <Mechanics>
     Bullet_Zip:
       Maximum_Distance: <distance>
@@ -20,15 +21,21 @@
 ``` 
 
 #### `Muzzle_Flash`: \<true/false\>
-When set to `true`, the weapon will spawn and instantly destroy a fake torch. For player's who use
-optifine, they will see a brief flash of light from the gun. *PLAYERS WITHOUT OPTIFINE CANNOT SEE THIS EFFECT!*
+When set to `true`, the weapon will spawn and instantly destroy a fake torch. Player's who use
+[Optifine](https://optifine.net/downloads) will see a brief flash of light from the gun. *PLAYERS WITHOUT OPTIFINE CAN NOT SEE THIS EFFECT!*
 
 Note that if the shooter looks at their feet while shooting, they will probably see this torch for 50 milliseconds.
 If this bothers you or your users, I recommend setting this to `false`. 
 
+#### `Hit_Marker`: \<message\>
+Spawns a temporary fake armorstand which shows how much damage was dealt by a hit. You can use the `%damage%` variable
+for the amount of damage rounded to 2 decimal places. You can use [color codes](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#Message-Color-Codes). 
+
+Example: `<red>%damage%`
+
 #### `Splash_Mechanics`: \<Mechanics\>
 These [mechanics](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#mechanics) are played whenever
-a projectile from this weapon enters water. It's nice to have a quick splash sound and splash particle. 
+a projectile from this weapon enters the water. It's nice to have a quick splash sound and splash particle. 
 
 ```yaml
     Splash_Mechanics:
@@ -46,8 +53,8 @@ When a bullet flies past your ear, since it is moving so fast, you hear a ["zip"
 This adds an important layer of immersion to your guns... It allows players to "feel" the bullets flying past them. 
 
 * `Maximum_Distance`: \<distance\>
-  * How far away can the player hear the "zip" from. 
-  * This **MUST** be a small number... Less then 8 blocks for best results. 
+  * Defines how far away can the player hear the "zip" from. 
+  * This **MUST** be a small number... Less than 8 blocks for best results. 
 * `Sounds`: \<Mechanics\>
   * The [Sounds](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#sounds-string-list) to play.
   * The resource pack comes with a custom sound for this: `custom:fx.whiz`
@@ -70,7 +77,7 @@ to let bullets break glass in 1 shot, but only break bricks after 100 shots.
 * `Ticks_Before_Regenerate`:
   * The time, in ticks, before the blocks may regenerate.
   * Only use this when `Break_Blocks: true`
-  * Use `-1` for the blocks to never regenerate (This will cause greifing!)
+  * Use `-1` for the blocks to never regenerate (This will cause griefing!)
   * Consider using [world guard flags](https://github.com/WeaponMechanics/MechanicsMain/wiki/Addons#worldguard) to prevent damage in regions.
 * `Drop_Broken_Block_Chance`:
   * The chance of spawning an item from breaking a block. 
