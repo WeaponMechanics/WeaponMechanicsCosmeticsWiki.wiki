@@ -21,7 +21,7 @@
 ``` 
 
 #### `Muzzle_Flash`: \<true/false\>
-When set to `true`, the weapon will spawn and instantly destroy a fake torch. Player's who use
+When set to `true`, the weapon will spawn and instantly destroy a fake torch. Players who use
 [Optifine](https://optifine.net/downloads) will see a brief flash of light from the gun. *PLAYERS WITHOUT OPTIFINE CAN NOT SEE THIS EFFECT!*
 
 Note that if the shooter looks at their feet while shooting, they will probably see this torch for 50 milliseconds.
