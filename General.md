@@ -8,16 +8,14 @@
       Sounds:
         - <sound*> <volume*> <pitch*> <delay> <randomness>
     Block_Damage:
-      Break_Blocks: <true/false>
       Ticks_Before_Regenerate: <ticks>
-      Damage_Per_Hit: <amount>
-      Default_Block_Durability: <amount>
-      Blacklist: <true/false>
-      Drop_Broken_Block_Chance: 50%
-      Block_List:
-        - <material*> <durability>
-      Shots_To_Break_Blocks:
-        - <material*> <durability*>
+      Drop_Broken_Block_Chance: <Chance>
+      Damage_Per_Hit: <Integer>
+      Default_Block_Durability: <Integer>
+      Default_Mode: <CANCEL/BREAK/CRACK>
+      Default_Mask: <Material>
+      Blocks:
+        - <Material*> <CANCEL/BREAK/CRACK*> <ShotsToBreakBlock> <Mask>
 ``` 
 
 #### `Muzzle_Flash`: \<true/false\>
@@ -67,60 +65,62 @@ This adds an important layer of immersion to your guns... It allows players to "
 ```
 
 #### `Block_Damage`:
-This allows you to control how bullets damage blocks. If you want blocks to appear cracked after being shot,
-you can use this feature. Additionally, you can use this feature to break blocks. For example, you may want
-to let bullets break glass in 1 shot, but only break bricks after 100 shots. 
+`Block_Damage` allows control over how damage applies to blocks. For example, if you only
+want blocks to crack instead of break, or if you want blocks like stone/concrete/bricks/etc to take
+more damage before breaking.
 
-* `Break_Blocks`: 
-  * `true` if you want blocks to break.
-  * `false` will only show the block crack effect.
+You can change block damage particles/sounds for all weapons in the `config.yml` section. 
+
 * `Ticks_Before_Regenerate`:
-  * The time, in ticks, before the blocks may regenerate.
-  * Only use this when `Break_Blocks: true`
-  * Use `-1` for the blocks to never regenerate (This will cause griefing!)
-  * Consider using [world guard flags](https://github.com/WeaponMechanics/MechanicsMain/wiki/Addons#worldguard) to prevent damage in regions.
+  * The time, in ticks, before the broken block will regenerate. 
+  * Delete this line if you don't want blocks to regenerate (This causes permanent damage!).
+  * 1 minute = 60 * 20 = 1200 ticks. 
 * `Drop_Broken_Block_Chance`:
   * The chance of spawning an item from breaking a block. 
-  * This probably shouldn't be used with `Ticks_Before_Regenerate`, since the block will be duplicated.
-  * Set this to a number between 0.0 and 1.0.
+  * This probably shouldn't be used with block regeneration (Since the block might regenerate AND drop).
+  * Set this to a number between 0% and 100% (**make sure to include the %**)
 * `Damage_Per_Hit`: 
   * How much damage to deal to the block. Defaults to 1.
 * `Default_Block_Durability`:
-  * Default durability of each block that isn't defined in `Block_List`. Defaults to 1.
-* `Blacklist`:
-  * If true, blocks in `Block_List` cannot be broken (and `Shots_To_Break_Blocks` will be
-  used for block durability since they can't be added to the `Block_List`).
-  * If false, only blocks in `Block_List` can be broken.
+  * Defines how many hits it takes to break blocks. 
+  * This can be overridden per block in the `Blocks` list.
+* `Default_Mode`:
+  * Defines how blocks should be damaged.
+  * `CANCEL`: Don't apply any damage to blocks.
+  * `CRACK`: Show block cracking animation, but don't break the blocks.
+  * `BREAK`: Show block cracking animation, then break the blocks. 
+  * This can be overridden per block in the `Blocks` list.
+* `Default_Mask`:
+  * Defines the [material](References#materials) used to replace the block.
+  * Default value is `AIR`, which just breaks the blocks.
+  * For paintball-style guns, you could set this to `RED_CONCRETE`.
+  * This can be overridden per block in the `Blocks` list.
 * `Block_List`:
-  * List follows format: `<Material>:<Data>~<Integer>`.
-  * See [Materials for your version](https://github.com/WeaponMechanics/MechanicsMain/wiki/References#materials).
+  * Format is: `<Material> <CANCEL/CRACK/BREAK> <Integer>~<Material>`
+  * See [Materials for your version](References#materials).
   * Examples:
-    * `- DIRT` Destroys dirt with one shot.
-    * `- OBSIDIAN~5` Destroys obsidian with 5 shots.
-    * `- STAINED_GLASS_PANE~1` Destroys all stained-glass panes with 1 shot (`1.12` and lower).
-    * `- STAINED_GLASS_PANE:7~2` Overrides ^, destroys gray stained-glass panes with 2 shots (`1.12` and lower).
-    * `- GRAY_STAINED_GLASS_PANE` Destroys gray stained-glass panes with 1 shot (`1.13` and higher).
-* `Shots_To_Break_Blocks`:
-  * Same thing as `Block_List`, but is only used if `Blacklist: true`.
+    * `- BEDROCK CANCEL` Stops bedrock from being broken
+    * `- DIRT BREAK` Destroys dirt with one shot.
+    * `- OBSIDIAN CRACK 5` Shows the full crack animation after 5 shots but doesn't break.
+    * `- GRAY_STAINED_GLASS_PANE BREAK 1 DIRT` Destroys gray stained-glass panes and replaces it with dirt with 1 shot (`1.13` and higher).
+    * `- $glass BREAK 2` breaks all glass block types in 2 shots.
 
 In this example, bedrock, obsidian, and netherite cannot be damaged. Any material that has "glass"
 in the name is broken in 2 shots, except for any material with "glass_pane" in the name, which can
 be broken in 1 shot. Any material with "wood" in the name can be broken in 6 shots, and dirt can be
-broken in 4 shots. All other materials can be broken in 12 shots. 10 seconds after a block is broken,
-it is regenerated.
+broken in 4 shots. All other materials cannot be broken, but they appear to take 12 shots of damage
+and show the crack animation. 10 seconds after a block is broken, it is regenerated.
 ```yaml
     Block_Damage: 
-      Break_Blocks: true
-      Ticks_Before_Regenerate: 200 # 10 seconds
-      Blacklist: true
+      Ticks_Before_Regenerate: 200  # 10 seconds
       Default_Block_Durability: 12
-      Block_List:
-        - bedrock
-        - obsidian
-        - netherite_block
-      Shots_To_Break_Blocks:
-        - $glass 2
-        - $glass_pane 1
-        - $wood 6
-        - dirt 4
+      Default_Mode: CRACK
+      Blocks:
+        - bedrock CANCEL
+        - obsidian CANCEL
+        - netherite_block CANCEL
+        - $glass BREAK 2
+        - $glass_pane BREAK 1
+        - $wood BREAK 6
+        - dirt BREAK 4
 ```
