@@ -16,17 +16,21 @@
       Default_Mask: <Material>
       Blocks:
         - <Material*> <CANCEL/BREAK/CRACK*> <ShotsToBreakBlock> <Mask>
+    Crossbow:
+      Item: <ItemSerializer>
+      Only_When_Scoping: <true/false>
+      Copy_Custom_Model_Data: <true/false>
 ``` 
 
 #### `Muzzle_Flash`: \<true/false\>
-When set to `true`, the weapon will spawn and instantly destroy a fake torch. Players who use
+A fake torch item will be dropped and instantly removed when set to `true`. Players who use
 [Optifine](https://optifine.net/downloads) will see a brief flash of light from the gun. *PLAYERS WITHOUT OPTIFINE CAN NOT SEE THIS EFFECT!*
 
-Note that if the shooter looks at their feet while shooting, they will probably see this torch for 50 milliseconds.
+If the shooter looks at their feet while shooting, they will probably see this torch for 50 milliseconds.
 If this bothers you or your users, I recommend setting this to `false`. 
 
 #### `Hit_Marker`: \<message\>
-Spawns a temporary fake armorstand which shows how much damage was dealt by a hit. You can use the `%damage%` variable
+Spawns a temporary fake armor stand showing how much damage a hit dealt. You can use the `%damage%` variable
 for the amount of damage rounded to 2 decimal places. You can use [color codes](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#Message-Color-Codes). 
 
 Example: `<red>%damage%`
@@ -92,7 +96,7 @@ You can change block damage particles/sounds for all weapons in the `config.yml`
   * This can be overridden per block in the `Blocks` list.
 * `Default_Mask`:
   * Defines the [material](References#materials) used to replace the block.
-  * Default value is `AIR`, which just breaks the blocks.
+  * Default value is `AIR`, which breaks the blocks.
   * For paintball-style guns, you could set this to `RED_CONCRETE`.
   * This can be overridden per block in the `Blocks` list.
 * `Block_List`:
@@ -124,3 +128,75 @@ and show the crack animation. 10 seconds after a block is broken, it is regenera
         - $wood BREAK 6
         - dirt BREAK 4
 ```
+
+#### `Crossbow`:
+This feature only works for OTHER PLAYERS who are looking at you. You *CANNOT* see this effect in the third person.
+This is due to a Minecraft limitation, and it will not be fixed. 
+
+`Crossbow` allows other players to see the gun held upward as if the player is aiming the weapon from the shoulder.
+You need to configure the `crossbow.json` file in your resource pack. Check the example below.
+
+* `Item`: 
+  * This is the item shown to other players. 
+  * This defaults to the item defined in `Skin`
+  * Your item *should* be `Type: CROSSBOW`
+* `Only_When_Scoping`:
+  * When `true`, the crossbow pose will only be shown if the player aims with the weapon.
+* `Copy_Custom_Model_Data`:
+  * When `true`, the custom model data of the held weapon will be applied to the crossbow. 
+
+<details>
+<summary><b><u>Example + .json information</b></u></summary>
+
+```yaml
+    Crossbow:
+      Only_When_Scoping: true
+```
+
+To create the `crossbow.json` file...
+1. Find the .json file containing all of your models (This is `feather.json` for the WM pack)
+2. Copy and paste the file, and rename it to `crossbow.json`
+3. Open your new `crossbow.json` file
+4. Delete lines from the START of the file up until `"overrides"`
+5. Replace that with the following:
+
+```json
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "item/crossbow_standby"
+    },
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [ -90, 0, -60 ],
+            "translation": [ 2, 0.1, -3 ],
+            "scale": [ 0.9, 0.9, 0.9 ]
+        },
+        "thirdperson_lefthand": {
+            "rotation": [ -90, 0, 30 ],
+            "translation": [ 2, 0.1, -3 ],
+            "scale": [ 0.9, 0.9, 0.9 ]
+        },
+        "firstperson_righthand": {
+            "rotation": [ -90, 0, -55 ],
+            "translation": [ 1.13, 3.2, 1.13],
+            "scale": [ 0.68, 0.68, 0.68 ]
+        },
+        "firstperson_lefthand": {
+            "rotation": [ -90, 0, 35 ],
+            "translation": [ 1.13, 3.2, 1.13],
+            "scale": [ 0.68, 0.68, 0.68 ]
+        }
+    },
+    "overrides": [
+        {"predicate": {"pulling": 1}, "model": "item/crossbow_pulling_0"},
+        {"predicate": {"pulling": 1, "pull": 0.58}, "model": "item/crossbow_pulling_1"},
+        {"predicate": {"pulling": 1, "pull": 1.0}, "model": "item/crossbow_pulling_2"},
+        {"predicate": {"charged": 1}, "model": "item/crossbow_arrow"},
+        {"predicate": {"charged": 1, "firework": 1}, "model": "item/crossbow_firework"},
+```
+
+
+</details>
+
+
