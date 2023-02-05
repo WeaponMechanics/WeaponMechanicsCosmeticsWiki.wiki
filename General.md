@@ -5,8 +5,7 @@
     Splash_Mechanics: <Mechanics>
     Bullet_Zip:
       Maximum_Distance: <distance>
-      Sounds:
-        - <sound*> <volume*> <pitch*> <delay> <randomness>
+      Sounds: <Mechanics>
     Block_Damage:
       Ticks_Before_Regenerate: <ticks>
       Drop_Broken_Block_Chance: <Chance>
@@ -39,33 +38,31 @@ Example: `<red>%damage%`
 These [mechanics](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#mechanics) are played whenever
 a projectile from this weapon enters the water. It's nice to have a quick splash sound and splash particle. 
 
+`@Target{}` targets the point the projectile hit the water. 
+
 ```yaml
     Splash_Mechanics:
-      Sounds:
-        - entity_generic_splash 1 1.85 0 0.15
-      Particles:
-        Particle_1:
-          Type: WATER_SPLASH
-          Count: 20
-          Noise: 0.2-0.2-0.2
+      - "Sound{sound=ENTITY_GENERIC_SPLASH, pitch=1.85, noise=0.15} @Target{}"
+      - "Particle{particle=WATER_SPLASH, count=20, noise=0.2 0.2 0.2} @Target{}"
 ```
 
 #### `Bullet_Zip`:
 When a bullet flies past your ear, since it is moving so fast, you hear a ["zip" sound](https://youtu.be/ZpCu4bEUuQM?t=163).
-This adds an important layer of immersion to your guns... It allows players to "feel" the bullets flying past them. 
+This adds an essential layer of immersion to your guns... It allows players to "feel" the bullets flying past them. 
 
 * `Maximum_Distance`: \<distance\>
-  * Defines how far away can the player hear the "zip" from. 
-  * This **MUST** be a small number... Less than 8 blocks for best results. 
+  * Defines how far away the player can hear the "zip" from. 
+  * This **MUST** be a small number... Less than eight blocks for best results. 
 * `Sounds`: \<Mechanics\>
   * The [Sounds](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#sounds-string-list) to play.
   * The resource pack comes with a custom sound for this: `custom:fx.whiz`
+  * `@Target{}` targets the entity that should hear the sound and the point the projectile zips by at.
 
 ```yaml
     Bullet_Zip:
       Maximum_Distance: 4.0
       Sounds:
-        - custom:fx.whiz 1 1 0 0.02
+        - "CustomSound{sound=fx.whiz, noise=0.02, listeners=Target{}} @Target{}"
 ```
 
 #### `Block_Damage`:
