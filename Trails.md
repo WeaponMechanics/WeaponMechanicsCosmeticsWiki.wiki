@@ -1,4 +1,4 @@
-[![video](https://user-images.githubusercontent.com/43940682/184519185-6b1576b2-2055-4c64-a98d-c0544b56df1b.png)](https://www.youtube.com/watch?v=7ahIFxiihd0)
+[![video](https://user-images.githubusercontent.com/43940682/184519185-6b1576b2-2055-4c64-a98d-c0544b56df1b.png)](https://youtu.be/BbzydkqSgYU)
 
 ```yaml
   Trail:
