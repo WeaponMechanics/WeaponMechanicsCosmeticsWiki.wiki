@@ -4,7 +4,7 @@
   Trail:
     Distance_Between_Particles: <distance>
     Hide_Trail_For: <distance>
-    Shape: <LINE/SPIRAL/POLAR>
+    Shape: <LINE/SPIRAL/POLAR/PARAMETRIC>
     Shape_Data:
       Radius: <distance>
       Points: <amount>
@@ -39,7 +39,11 @@ the other options are great for magic/energy weapons.
   * Takes the arguments: `Radius`, `Points`, and `Loops`.
 * `POLAR`: 
   * A custom spiral function... Suitable for flowers or other effects. 
-  * Takes the arguments: `Radius`, `Points`, `Function`, and `Cache`.
+  * Takes the arguments: `Points`, `Loops`, `Function`, and `Cache`.
+* `PARAMETRIC`:
+  * A custom `x, y` function... Suitable for offsets and spirals.
+  * Takes the arguments: `Points`, `Loops`, `Function`, and `Cache`.
+  * Make sure you specify two functions in `Function`, separated with a comma.
 
 #### `Shape_Data`:
 
@@ -47,6 +51,9 @@ the other options are great for magic/energy weapons.
 * `Points`: How many points will the circle have? Bigger numbers = more detail. Recommend 16 or higher. 
 * `Loops`: How many spirals should we draw at once?
 * `Function`: A polar equation that supports math operations. Try `"2 * cos(4 * theta)"`.
+  * If you use `PARAMETRIC`, use a [parametric equation](https://en.wikipedia.org/wiki/Parametric_equation).
+  * Separate two equations with a comma. Try `"0.1805,0.0805"`
+  * This also supports equations. Try `"0.1805 / exp(-theta), 0.0805 / exp(-theta)"`
 * `Cache`: Use true to calculate the values once and store them. 99% of the time, you want this to be true.
 
 #### `Particle_Chooser`: \<STOP/RANDOM/LOOP\>
