@@ -28,6 +28,10 @@ A fake torch item will be dropped and instantly removed when set to `true`. Play
 If the shooter looks at their feet while shooting, they will probably see this torch for 50 milliseconds.
 If this bothers you or your users, I recommend setting this to `false`. 
 
+Want to use custom model data (or otherwise customize the dropped muzzle flash item)? Use [Mechanics](https://github.com/WeaponMechanics/MechanicsMain/wiki/FakeItemMechanic)
+instead.
+
+
 #### `Hit_Marker`: \<message\>
 Spawns a temporary fake armor stand showing how much damage a hit dealt. You can use the `%damage%` variable
 for the amount of damage rounded to 2 decimal places. You can use [color codes](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#Message-Color-Codes). 
