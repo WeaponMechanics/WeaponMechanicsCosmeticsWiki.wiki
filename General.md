@@ -2,6 +2,8 @@
   Cosmetics:
     Muzzle_Flash: <true/false>
     Hit_Marker: <message>
+    Death_Messages:
+      - <Message> # can use %victim% and %shooter%
     Splash_Mechanics: <Mechanics>
     Bullet_Zip:
       Maximum_Distance: <distance>
@@ -37,6 +39,16 @@ Spawns a temporary fake armor stand showing how much damage a hit dealt. You can
 for the amount of damage rounded to 2 decimal places. You can use [color codes](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#Message-Color-Codes). 
 
 Example: `<red>%damage%`
+
+#### `Death_Messages`: 
+When a player is killed by this gun, 1 message is randomly selected from this list. You can use `%shooter%`
+to show the name of the shooter, and `%victim%` for the player being killed.
+
+```yaml
+    Death_Messages:
+      - "<yellow>%victim% was killed by the big iron on %shooter%'s hip"
+      - "<rainbow>%shooter% didn't care that he was after %victim%"
+```
 
 #### `Splash_Mechanics`: \<Mechanics\>
 These [mechanics](https://github.com/WeaponMechanics/MechanicsMain/wiki/General#mechanics) are played whenever
